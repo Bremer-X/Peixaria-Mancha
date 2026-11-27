@@ -69,13 +69,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. STATUS DE FUNCIONAMENTO (FUSO AMERICA/BELEM)
   // ==========================================================================
   const operatingHours = {
-    0: { open: 11, close: 20, label: 'Domingo' }, // Domingo
-    1: null,                                       // Segunda-feira fechado no salão
-    2: { open: 11, close: 20, label: 'Terça' },   // Terça-feira
-    3: { open: 11, close: 20, label: 'Quarta' },  // Quarta-feira
-    4: { open: 11, close: 20, label: 'Quinta' },  // Quinta-feira
-    5: { open: 11, close: 20, label: 'Sexta' },   // Sexta-feira
-    6: { open: 11, close: 20, label: 'Sábado' }   // Sábado
+    0: { open: 11, close: 16, label: 'Domingo' }, // Domingo
+    1: { open: 11, close: 16, label: 'Segunda' }, // Segunda-feira
+    2: { open: 11, close: 16, label: 'Terça' },   // Terça-feira
+    3: { open: 11, close: 16, label: 'Quarta' },  // Quarta-feira
+    4: { open: 11, close: 16, label: 'Quinta' },  // Quinta-feira
+    5: { open: 11, close: 16, label: 'Sexta' },   // Sexta-feira
+    6: { open: 11, close: 16, label: 'Sábado' }   // Sábado
   };
 
   function getBelemTime() {
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return {
         isOpen: false,
         stateClass: 'fechado',
-        headerText: 'Fechado agora • Abre Terça às 11h',
+        headerText: 'Fechado agora • Abre às 11h',
         shortText: 'Fechado agora'
       };
     }
@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return {
         isOpen: true,
         stateClass: 'aberto',
-        headerText: 'Aberto agora • Até 20h',
+        headerText: 'Aberto agora • Até 16h',
         shortText: 'Aberto agora'
       };
     }
@@ -143,11 +143,10 @@ document.addEventListener("DOMContentLoaded", () => {
       };
     }
 
-    const nextOpenText = day === 0 ? 'Fechado agora • Abre Terça às 11h' : 'Fechado agora • Abre às 11h';
     return {
       isOpen: false,
       stateClass: 'fechado',
-      headerText: nextOpenText,
+      headerText: 'Fechado agora • Abre às 11h',
       shortText: 'Fechado agora'
     };
   }
@@ -269,6 +268,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const matchesSearch = !term || searchContent.includes(term);
         item.classList.toggle('hidden', !matchesSearch);
         if (matchesSearch) {
+          item.classList.remove('menu-item-anim');
+          item.style.animationDelay = `${Math.min(visibleInPanel * 25, 180)}ms`;
+          void item.offsetWidth;
+          item.classList.add('menu-item-anim');
           visibleInPanel++;
           totalVisibleItems++;
         }
@@ -650,8 +653,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const wrapper = document.createElement('div');
       wrapper.className = `max-w-[85%] p-3 text-sm leading-relaxed shadow-sm ${
         isUser
-          ? 'self-end bg-[#F15A24] text-white rounded-2xl rounded-tr-sm'
-          : 'self-start bg-white/10 border border-white/10 text-[#F8F6F0] rounded-2xl rounded-tl-sm backdrop-blur-md'
+          ? 'self-end bg-[#FF5500] text-white rounded-2xl rounded-tr-sm'
+          : 'self-start bg-white/10 border border-white/10 text-[#FAFAFC] rounded-2xl rounded-tl-sm backdrop-blur-md'
       }`;
       const formatted = sanitizeHTML(text).replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
       const tempDiv = document.createElement('div');
@@ -772,5 +775,73 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
+
+  // ==========================================================================
+  // 11. INTERAÇÕES 3D (TILT + GLARE) & INDICADOR DESLIZANTE DE ABAS
+  // ==========================================================================
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (!prefersReducedMotion && hasFinePointer) {
+    function bind3DTilt(el, maxTilt = 6, scale = 1.015) {
+      if (!el) return;
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotateY = (x - 0.5) * maxTilt * 2;
+        const rotateX = (0.5 - y) * maxTilt * 2;
+
+        el.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
+        el.style.setProperty('--glare-x', `${(x * 100).toFixed(1)}%`);
+        el.style.setProperty('--glare-y', `${(y * 100).toFixed(1)}%`);
+      });
+
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+    }
+
+    bind3DTilt(document.getElementById('hero-3d-card'), 5.5, 1.015);
+    document.querySelectorAll('.feature-card, .evento-card-3d').forEach(card => {
+      bind3DTilt(card, 3.2, 1.01);
+    });
+  }
+
+  // Indicador deslizante estilo transitions.dev para abas de categoria
+  document.querySelectorAll('.pill-tabs-track').forEach(track => {
+    const pills = Array.from(track.querySelectorAll('.category-pill'));
+    if (!pills.length) return;
+
+    const indicator = document.createElement('span');
+    indicator.className = 'pill-slider-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    track.classList.add('has-indicator');
+    track.prepend(indicator);
+
+    function syncIndicator() {
+      const activePill = track.querySelector('.category-pill.active') || pills[0];
+      if (!activePill) return;
+      const trackRect = track.getBoundingClientRect();
+      const pillRect = activePill.getBoundingClientRect();
+      const offsetLeft = pillRect.left - trackRect.left + track.scrollLeft;
+
+      indicator.style.width = `${pillRect.width}px`;
+      indicator.style.height = `${pillRect.height}px`;
+      indicator.style.top = `${activePill.offsetTop}px`;
+      indicator.style.transform = `translate3d(${offsetLeft}px, 0, 0)`;
+    }
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => requestAnimationFrame(syncIndicator));
+    });
+
+    if (menuResetBtn) {
+      menuResetBtn.addEventListener('click', () => requestAnimationFrame(syncIndicator));
+    }
+
+    window.addEventListener('resize', syncIndicator);
+    requestAnimationFrame(syncIndicator);
+  });
 
 });

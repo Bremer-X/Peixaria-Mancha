@@ -26,7 +26,7 @@
   <meta name="keywords"
     content="peixaria, restaurante de frutos do mar, Marambaia, Belém, peixe frito, tambaqui, delivery, almoço, açaí, churrasco, culinária amazônica, pratos executivos, comida para viagem, frutos do mar frescos, peixe na brasa, peixe assado, peixe na hora, peixaria em Belém, restaurante de peixes, comida típica do Pará" />
   <meta name="author" content="Bremer" />
-  <meta name="theme-color" content="#173D35" />
+  <meta name="theme-color" content="#0A0A0D" />
   <link rel="canonical" href="https://peixariamancha.com/" />
   <link rel="alternate" hreflang="pt-BR" href="https://peixariamancha.com/" />
   <link rel="alternate" hreflang="x-default" href="https://peixariamancha.com/" />
@@ -85,9 +85,9 @@
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         "opens": "11:00",
-        "closes": "20:00"
+        "closes": "16:00"
       }
     ],
     "aggregateRating": {
@@ -108,27 +108,27 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
     rel="stylesheet" />
 
-  <!-- Injeção Crítica dos Tokens e Estilos Base do Amazônico Contemporâneo -->
+  <!-- Injeção Crítica dos Tokens e Estilos Base (Paleta da Logo: Preto, Laranja e Branco) -->
   <style>
     :root {
-      --color-forest: #173D35;
-      --color-forest-dark: #102B25;
-      --color-forest-light: #215449;
-      --color-tucuma: #F15A24;
-      --color-tucuma-hover: #D94B18;
-      --color-tucuma-soft: rgba(241, 90, 36, 0.12);
-      --color-sand: #E8D8B8;
-      --color-sand-light: #F2E8D4;
-      --color-sand-border: #D8C49E;
-      --color-river: #172B35;
-      --color-river-muted: #415865;
-      --color-natural: #F8F6F0;
-      --color-acai-gold: #D7A642;
-      --color-acai-gold-soft: rgba(215, 166, 66, 0.16);
+      --color-forest: #16161B;
+      --color-forest-dark: #0A0A0D;
+      --color-forest-light: #24242D;
+      --color-tucuma: #FF5500;
+      --color-tucuma-hover: #E04800;
+      --color-tucuma-soft: rgba(255, 85, 0, 0.12);
+      --color-sand: #EFEFF4;
+      --color-sand-light: #F7F7FA;
+      --color-sand-border: #DCDCE4;
+      --color-river: #111115;
+      --color-river-muted: #52525E;
+      --color-natural: #FAFAFC;
+      --color-acai-gold: #FF7E33;
+      --color-acai-gold-soft: rgba(255, 126, 51, 0.16);
       --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --shadow-card: 0 10px 30px -10px rgba(23, 43, 53, 0.08);
-      --shadow-cta: 0 10px 24px -6px rgba(241, 90, 36, 0.38);
+      --shadow-card: 0 2px 6px rgba(10, 10, 13, 0.04), 0 14px 32px -12px rgba(10, 10, 13, 0.10);
+      --shadow-cta: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 24px -6px rgba(255, 85, 0, 0.45);
       --radius-sm: 0.5rem;
       --radius-md: 0.875rem;
       --radius-lg: 1.25rem;
@@ -136,22 +136,22 @@
     }
 
     body {
-      background-color: #F8F6F0;
-      color: #172B35;
+      background-color: #FAFAFC;
+      color: #111115;
       font-family: var(--font-body);
     }
 
     #hero {
-      background-color: #173D35 !important;
-      color: #F8F6F0 !important;
+      background-color: #0A0A0D !important;
+      color: #FAFAFC !important;
     }
 
     #hero h1 {
-      color: #F8F6F0 !important;
+      color: #FFFFFF !important;
     }
 
     .btn-primary-tucuma {
-      background-color: #F15A24 !important;
+      background: linear-gradient(180deg, #FF6A1A 0%, #FF5500 55%, #E64800 100%) !important;
       color: #FFFFFF !important;
       min-height: 48px;
       display: inline-flex;
@@ -162,18 +162,18 @@
       border-radius: 0.875rem;
       font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 10px 24px -6px rgba(241, 90, 36, 0.38);
-      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-      border: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 24px -6px rgba(255, 85, 0, 0.45);
+      transition: filter 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      border: 1px solid rgba(255, 160, 100, 0.35);
     }
     .btn-primary-tucuma:hover {
-      background-color: #D94B18 !important;
-      transform: translateY(-1px);
+      filter: brightness(1.06);
+      transform: translateY(-2px);
     }
 
     .btn-secondary-forest {
-      background-color: #173D35 !important;
-      color: #F8F6F0 !important;
+      background: linear-gradient(180deg, #24242C 0%, #141418 100%) !important;
+      color: #FFFFFF !important;
       min-height: 48px;
       display: inline-flex;
       align-items: center;
@@ -183,13 +183,13 @@
       border-radius: 0.875rem;
       font-weight: 700;
       text-decoration: none;
-      border: 1px solid rgba(232, 216, 184, 0.3);
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: border-color 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-outline-light {
-      background-color: rgba(248, 246, 240, 0.08) !important;
-      color: #F8F6F0 !important;
+      background-color: rgba(255, 255, 255, 0.06) !important;
+      color: #FFFFFF !important;
       min-height: 48px;
       display: inline-flex;
       align-items: center;
@@ -199,8 +199,8 @@
       border-radius: 0.875rem;
       font-weight: 600;
       text-decoration: none;
-      border: 1px solid rgba(232, 216, 184, 0.35);
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
   </style>
 
@@ -211,22 +211,22 @@
       theme: {
         extend: {
           colors: {
-            "forest": "#173D35",
-            "forest-dark": "#102B25",
-            "forest-light": "#215449",
-            "tucuma": "#F15A24",
-            "tucuma-hover": "#D94B18",
-            "sand": "#E8D8B8",
-            "sand-light": "#F2E8D4",
-            "river": "#172B35",
-            "river-muted": "#415865",
-            "natural": "#F8F6F0",
-            "acai-gold": "#D7A642",
+            "forest": "#16161B",
+            "forest-dark": "#0A0A0D",
+            "forest-light": "#24242D",
+            "tucuma": "#FF5500",
+            "tucuma-hover": "#E04800",
+            "sand": "#EFEFF4",
+            "sand-light": "#F7F7FA",
+            "river": "#111115",
+            "river-muted": "#52525E",
+            "natural": "#FAFAFC",
+            "acai-gold": "#FF7E33",
             /* Aliases de compatibilidade */
-            "background": "#F8F6F0",
-            "on-surface": "#172B35",
-            "primary": "#173D35",
-            "tertiary": "#F15A24"
+            "background": "#FAFAFC",
+            "on-surface": "#111115",
+            "primary": "#16161B",
+            "tertiary": "#FF5500"
           },
           fontFamily: {
             "headline": ["Manrope", "sans-serif"],
@@ -237,7 +237,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261110_2" />
+  <link rel="stylesheet" href="style.css?v=20261126_3d" />
 
   <!-- Meta Pixel Code -->
   <script>
@@ -347,7 +347,7 @@
       class="hidden lg:hidden absolute top-[80px] left-0 right-0 bg-natural border-b border-river/15 shadow-2xl p-5 flex flex-col gap-2 max-h-[calc(100vh-80px)] overflow-y-auto">
       
       <div class="flex items-center justify-between pb-3 mb-1 border-b border-river/10">
-        <span class="text-xs font-bold text-river-muted uppercase tracking-wider">Horário Salão (Ter–Dom)</span>
+        <span class="text-xs font-bold text-river-muted uppercase tracking-wider">Horário Salão (Seg–Dom)</span>
         <span class="js-status-badge status-badge aberto">
           <span class="status-dot"></span>
           <span class="js-status-text">Aberto agora</span>
@@ -398,31 +398,33 @@
     <!-- ═════════════════════════════════════════════════════════════════════
          4.2. HERO SECTION (AMAZÔNICO CONTEMPORÂNEO — DUAS COLUNAS / MOBILE 1-6)
          ═════════════════════════════════════════════════════════════════════ -->
-    <section id="hero" class="relative bg-forest text-natural overflow-hidden py-10 sm:py-16 lg:py-20 border-b border-acai-gold/25">
-      <!-- Textura sutil de fundo com excelente contraste -->
-      <div class="absolute inset-0 bg-gradient-to-br from-forest-dark via-forest to-river opacity-95 pointer-events-none"></div>
-      <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-acai-gold/10 blur-3xl pointer-events-none"></div>
+    <section id="hero" class="aurora-bg relative bg-forest-dark text-natural overflow-hidden py-10 sm:py-16 lg:py-20 border-b border-tucuma/25">
+      <!-- Atmosfera 3D com gradientes visíveis (Preto Carvão + Laranja Mancha) -->
+      <div class="absolute inset-0 bg-gradient-to-br from-[#0A0A0D] via-[#141419] to-[#1A120E] opacity-95 pointer-events-none"></div>
+      <div class="absolute inset-0 hero-grid-pattern pointer-events-none"></div>
+      <div class="aurora-orb aurora-orb-orange -top-32 -right-24 w-[28rem] h-[28rem]"></div>
+      <div class="aurora-orb aurora-orb-amber -bottom-36 -left-24 w-[24rem] h-[24rem]"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <!-- Grid responsivo:
              Mobile: 1. Identificação regional -> 2. Headline -> 3. Descrição -> 4. Botões -> 5. Fotografia -> 6. Diferenciais
-             Desktop: Coluna esquerda (1-4 + 6) | Coluna direita (5. Fotografia + Card do prato) -->
+             Desktop: Coluna esquerda (1-4 + 6) | Coluna direita (5. Vitrine 3D do prato) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           <!-- BLOCO ESQUERDO SUPERIOR (1. Badge, 2. Headline, 3. Descrição, 4. Botões) -->
           <div class="order-1 lg:col-span-7 flex flex-col items-start text-left space-y-5">
             
             <!-- 1. Badge de identificação regional -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-natural/10 border border-acai-gold/40 text-sand text-xs sm:text-sm font-semibold">
-              <svg class="w-4 h-4 text-acai-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-tucuma/40 text-sand text-xs sm:text-sm font-semibold shadow-sm">
+              <svg class="w-4 h-4 text-tucuma shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
               </svg>
               <span>Marambaia • Belém do Pará • Tradição desde 2008</span>
             </div>
 
             <!-- 2. Headline Principal -->
-            <h1 class="font-headline font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-natural leading-[1.1] tracking-tight">
-              O verdadeiro sabor da Amazônia, <span class="text-acai-gold">preparado na hora.</span>
+            <h1 class="font-headline font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-white leading-[1.1] tracking-tight">
+              O verdadeiro sabor da Amazônia, <span class="gradient-text-orange">preparado na hora.</span>
             </h1>
 
             <!-- 3. Descrição comercial -->
@@ -453,10 +455,10 @@
             </div>
           </div>
 
-          <!-- BLOCO DIREITO (5. Fotografia gastronômica de destaque + Card visual do prato) -->
-          <div class="order-2 lg:col-span-5 lg:row-span-2">
+          <!-- BLOCO DIREITO (5. Vitrine 3D Interativa + Card flutuante do prato) -->
+          <div class="order-2 lg:col-span-5 lg:row-span-2 hero-3d-stage">
             <div class="relative mx-auto max-w-md lg:max-w-none">
-              <div class="relative rounded-3xl overflow-hidden border-2 border-acai-gold/35 shadow-2xl bg-river aspect-[4/4.2] sm:aspect-[4/4.4]">
+              <div id="hero-3d-card" class="hero-3d-card relative rounded-3xl overflow-hidden border border-white/15 bg-river aspect-[4/4.2] sm:aspect-[4/4.4]">
                 <img src="Fotos/tambaqui.jpg"
                   alt="Tambaqui na Brasa preparado na hora na Peixaria Mancha"
                   fetchpriority="high"
@@ -464,39 +466,40 @@
                   width="600"
                   height="660"
                   class="w-full h-full object-cover object-[30%_center]" />
-                <div class="absolute inset-0 bg-gradient-to-t from-river/95 via-river/20 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0D] via-[#0A0A0D]/25 to-transparent"></div>
+                <div class="hero-3d-glare"></div>
 
-                <!-- Selo Superior -->
-                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                  <span class="px-3.5 py-1.5 rounded-full bg-forest/95 text-natural border border-acai-gold/50 text-xs font-bold tracking-wide shadow-md">
+                <!-- Selo Superior em camada Z intermediária -->
+                <div class="hero-3d-layer-mid absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full bg-tucuma text-white border border-white/25 text-xs font-bold tracking-wide shadow-lg">
                     Especialidade da Casa
                   </span>
-                  <span class="px-3 py-1.5 rounded-full bg-river/85 backdrop-blur-md text-acai-gold border border-acai-gold/30 text-xs font-semibold">
+                  <span class="px-3 py-1.5 rounded-full bg-[#0A0A0D]/80 backdrop-blur-md text-white border border-white/15 text-xs font-semibold">
                     Assado na Brasa
                   </span>
                 </div>
 
-                <!-- Card Visual do Prato -->
-                <div class="absolute inset-x-3.5 bottom-3.5 p-4 sm:p-5 rounded-2xl bg-river/95 backdrop-blur-md border border-sand/20 text-natural shadow-xl">
+                <!-- Card Visual do Prato em camada Z superior -->
+                <div class="hero-3d-layer-top absolute inset-x-3.5 bottom-3.5 p-4 sm:p-5 rounded-2xl glass-panel-dark text-white">
                   <div class="flex items-start justify-between gap-3">
                     <div>
-                      <span class="text-[11px] uppercase tracking-wider font-bold text-acai-gold block">
+                      <span class="text-[11px] uppercase tracking-wider font-bold text-tucuma block">
                         Escolhido na bancada e feito na hora
                       </span>
-                      <h2 class="font-headline font-bold text-lg sm:text-xl text-natural mt-0.5">
+                      <h2 class="font-headline font-bold text-lg sm:text-xl text-white mt-0.5">
                         Tambaqui na Brasa
                       </h2>
                       <p class="text-xs sm:text-sm text-sand/85 mt-1 leading-snug">
                         Acompanha baião de dois, farofa crocante e vinagrete fresco.
                       </p>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-forest text-sand text-xs font-bold shrink-0 border border-acai-gold/30">
+                    <span class="px-2.5 py-1 rounded-lg bg-tucuma/20 text-acai-gold text-xs font-bold shrink-0 border border-tucuma/40">
                       2p / 4p
                     </span>
                   </div>
-                  <div class="mt-3 pt-3 border-t border-sand/15 flex items-center justify-between text-xs">
-                    <span class="text-sand/80 font-medium">Terça a Domingo • 11h às 20h</span>
-                    <a href="#cardapio" class="text-acai-gold hover:underline font-bold inline-flex items-center gap-1">
+                  <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                    <span class="text-sand/80 font-medium">Segunda a Domingo • 11h às 16h</span>
+                    <a href="#cardapio" class="text-tucuma hover:text-acai-gold hover:underline font-bold inline-flex items-center gap-1 transition-colors">
                       <span>Ver preços</span>
                       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
@@ -699,7 +702,7 @@
         <!-- Cabeçalho da Seção -->
         <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12 fade-up">
           <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sand/70 text-forest text-xs font-bold uppercase tracking-wider">
-            Cardápio Oficial • Terça a Domingo das 11h às 20h
+            Cardápio Oficial • Segunda a Domingo das 11h às 16h
           </span>
           <h2 class="font-headline font-extrabold text-2xl sm:text-4xl lg:text-5xl text-river mt-3">
             O melhor da gastronomia amazônica preparado na hora
@@ -722,7 +725,7 @@
           </div>
 
           <!-- Abas de Categorias -->
-          <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto hide-scrollbar py-1" role="tablist" aria-label="Categorias do Cardápio">
+          <div class="pill-tabs-track flex items-center justify-start sm:justify-center gap-2 overflow-x-auto hide-scrollbar py-1" role="tablist" aria-label="Categorias do Cardápio">
             <button type="button" role="tab" aria-selected="true" data-menu-filter="todos" class="category-pill active">
               Todos os Pratos
             </button>
@@ -1429,7 +1432,9 @@
     <!-- ═════════════════════════════════════════════════════════════════════
          4.6. EVENTOS (PROGRAMAÇÃO & PROMOÇÕES REAIS DA CASA)
          ═════════════════════════════════════════════════════════════════════ -->
-    <section id="eventos" class="py-16 sm:py-24 bg-river text-natural relative overflow-hidden">
+    <section id="eventos" class="aurora-bg py-16 sm:py-24 bg-forest-dark text-natural relative overflow-hidden">
+      <div class="aurora-orb aurora-orb-orange -top-32 -left-24 w-96 h-96 opacity-70"></div>
+      <div class="aurora-orb aurora-orb-amber -bottom-32 -right-24 w-96 h-96 opacity-60"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         <!-- Cabeçalho + Controles do Slider -->
@@ -1461,7 +1466,7 @@
           <div id="eventos-track" class="eventos-track" style="gap: 24px;">
 
             <!-- Evento 1: Show ao Vivo Todo Sábado -->
-            <article class="evento-card bg-forest/70 border border-sand/15 rounded-3xl overflow-hidden flex flex-col justify-between" data-event-title="Show ao Vivo Todo Sábado">
+            <article class="evento-card evento-card-3d rounded-3xl overflow-hidden flex flex-col justify-between" data-event-title="Show ao Vivo Todo Sábado">
               <div class="aspect-[16/10] relative overflow-hidden">
                 <img src="Fotos/cantor02.jpg" alt="Show ao Vivo aos Sábados na Peixaria Mancha" loading="lazy" decoding="async" width="460" height="288"
                   class="w-full h-full object-cover" />
@@ -1492,7 +1497,7 @@
             </article>
 
             <!-- Evento 2: Executivo + Açaí Grátis -->
-            <article class="evento-card bg-forest/70 border border-sand/15 rounded-3xl overflow-hidden flex flex-col justify-between" data-event-title="Executivo + Açaí Grátis">
+            <article class="evento-card evento-card-3d rounded-3xl overflow-hidden flex flex-col justify-between" data-event-title="Executivo + Açaí Grátis">
               <div class="aspect-[16/10] relative overflow-hidden">
                 <img src="Fotos/Executivo.jpg" alt="Prato Executivo + Açaí Grátis" loading="lazy" decoding="async" width="460" height="288"
                   class="w-full h-full object-cover" />
@@ -1523,7 +1528,7 @@
             </article>
 
             <!-- Evento 3: Sábado com Jarra de Açaí -->
-            <article class="evento-card bg-forest/70 border border-sand/15 rounded-3xl overflow-hidden flex flex-col justify-between" data-event-title="Sábado com Açaí">
+            <article class="evento-card evento-card-3d rounded-3xl overflow-hidden flex flex-col justify-between" data-event-title="Sábado com Açaí">
               <div class="aspect-[16/10] relative overflow-hidden">
                 <img src="Fotos/promo2.png" alt="Sábado Qualquer Prato + Jarra de Açaí por R$ 30" loading="lazy" decoding="async" width="460" height="288"
                   class="w-full h-full object-cover" />
@@ -1554,7 +1559,7 @@
             </article>
 
             <!-- Evento 4: Espaço Kids Fins de Semana -->
-            <article class="evento-card bg-forest/70 border border-sand/15 rounded-3xl overflow-hidden flex flex-col justify-between" data-event-title="Espaço Kids Fins de Semana">
+            <article class="evento-card evento-card-3d rounded-3xl overflow-hidden flex flex-col justify-between" data-event-title="Espaço Kids Fins de Semana">
               <div class="aspect-[16/10] relative overflow-hidden">
                 <img src="Fotos/kids02.jpg" alt="Espaço Kids nos fins de semana" loading="lazy" decoding="async" width="460" height="288"
                   class="w-full h-full object-cover" />
@@ -1612,7 +1617,7 @@
         </div>
 
         <!-- Filtros da Galeria -->
-        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto hide-scrollbar pb-8 fade-up" role="tablist" aria-label="Categorias da Galeria">
+        <div class="pill-tabs-track flex items-center justify-start sm:justify-center gap-2 overflow-x-auto hide-scrollbar pb-8 fade-up" role="tablist" aria-label="Categorias da Galeria">
           <button type="button" role="tab" aria-selected="true" data-gallery-filter="todos" class="category-pill active">
             Todas as Fotos
           </button>
@@ -1941,9 +1946,8 @@
                 <div>
                   <h3 class="font-headline font-bold text-base text-river">Horários de Funcionamento</h3>
                   <div class="text-sm text-river-muted mt-1 space-y-1">
-                    <p><strong class="text-river">Restaurante &amp; Salão:</strong> Terça a Domingo • 11h às 20h</p>
-                    <p><strong class="text-river">Delivery &amp; Encomendas:</strong> Segunda a Domingo • 10h às 22h</p>
-                    <p class="text-xs text-river-muted/80 pt-0.5">*Segunda-feira o salão fecha para manutenção.</p>
+                    <p><strong class="text-river">Restaurante &amp; Salão:</strong> Segunda a Domingo • 11h às 16h</p>
+                    <p><strong class="text-river">Delivery &amp; Encomendas:</strong> Segunda a Domingo • 7h às 14h</p>
                   </div>
                 </div>
               </div>
@@ -2077,8 +2081,8 @@
           <div class="text-sm text-sand/90 space-y-2 leading-relaxed">
             <p><strong class="text-natural">Endereço:</strong><br />Rua Outeiro, nº 200 – Conj. Médici II, Marambaia – Belém/PA (CEP 66613-455)</p>
             <p><strong class="text-natural">WhatsApp / Telefone:</strong><br /><a href="https://wa.me/5591989379978" target="_blank" rel="noopener noreferrer" class="text-acai-gold hover:underline font-bold">(91) 98937-9978</a></p>
-            <p><strong class="text-natural">Salão:</strong> Ter–Dom • 11h às 20h</p>
-            <p><strong class="text-natural">Delivery:</strong> Seg–Dom • 10h às 22h</p>
+            <p><strong class="text-natural">Salão:</strong> Seg–Dom • 11h às 16h</p>
+            <p><strong class="text-natural">Delivery:</strong> Seg–Dom • 7h às 14h</p>
           </div>
 
           <!-- Redes Sociais -->
@@ -2200,7 +2204,7 @@
         <div>
           <h4 class="text-natural font-headline font-bold text-sm">Assistente Mancha</h4>
           <div class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-green-400"></span>
+            <span class="w-2 h-2 rounded-full bg-tucuma"></span>
             <span class="text-[11px] text-sand/80 font-semibold">Atendimento Online</span>
           </div>
         </div>
@@ -2230,7 +2234,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261110_2"></script>
+  <script src="script.js?v=20261126_3d"></script>
 </body>
 
 </html>
