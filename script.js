@@ -844,4 +844,358 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(syncIndicator);
   });
 
+  // ── Hero Showcase Interativo (Transição Curtain Wipe + Parallax) ───
+  const manchaHero  = (document.getElementById('hero') || document.getElementById('mancha-hero'));
+  const manchaStage = document.getElementById('mancha-stage');
+  const manchaTabs  = document.getElementById('mancha-tabs');
+  const manchaUline = document.getElementById('mancha-uline');
+  const manchaPrev  = document.getElementById('mancha-prev');
+  const manchaNext  = document.getElementById('mancha-next');
+  const manchaCta   = document.getElementById('mancha-cta-primary');
+  const manchaCtaLb = document.getElementById('mancha-cta-label');
+
+  if (manchaHero && manchaStage && manchaTabs && manchaUline) {
+    const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SLIDES = [
+      {
+        tab: 'Tambaqui',
+        word: 'TAMBAQUI',
+        title: 'Tambaqui na Brasa',
+        badge: '👑 Especialidade da Casa • Prato Principal',
+        price: 'Serve 2 a 4 pessoas',
+        desc: 'Assado na brasa no carvão com baião de dois, farofa crocante e vinagrete fresco.',
+        img: 'Fotos/tambaqui.jpg',
+        imgAlt: 'Tambaqui na Brasa da Peixaria Mancha',
+        imgPos: '35% center',
+        portrait: false,
+        bg: '#E87A3E',
+        bgDeep: '#B34317',
+        ctaLabel: 'Pedir Tambaqui',
+        ctaUrl: 'https://wa.me/5591989379978?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20ou%20pedir%20o%20Tambaqui%20na%20Brasa.',
+        pieces: [
+          { src: 'Fotos/delivery/Baião.png', alt: 'Baião de dois', x: '17%', y: '34%', w: '126px', r: -8 },
+          { src: 'Fotos/delivery/Farofa.png', alt: 'Farofa crocante', x: '82%', y: '32%', w: '116px', r: 10 },
+          { src: 'Fotos/delivery/Vinagrete.png', alt: 'Vinagrete fresco', x: '22%', y: '67%', w: '104px', r: -14, mobHide: true },
+          { src: 'Fotos/delivery/Baião.png', alt: 'Acompanhamento', x: '89%', y: '66%', w: '150px', r: 12, blur: true, mobHide: true },
+          { src: 'Fotos/delivery/Vinagrete.png', alt: 'Vinagrete', x: '6%', y: '78%', w: '165px', r: -10, blur: true, mobHide: true }
+        ]
+      },
+      {
+        tab: 'Filhote',
+        word: 'FILHOTE',
+        title: 'Filé de Filhote Nobre',
+        badge: '⭐ O Nobre dos Rios • Prato Principal',
+        price: 'A partir de R$ 180 / 2p',
+        desc: 'Filés altos e macios sem espinhas, na brasa ou fritos, com baião cremoso, farofa e vinagrete.',
+        img: 'Fotos/Feira06.jpeg',
+        imgAlt: 'Filé de Filhote fresco na Peixaria Mancha',
+        imgPos: 'center 70%',
+        portrait: false,
+        bg: '#247BA0',
+        bgDeep: '#0D4363',
+        ctaLabel: 'Pedir Filhote',
+        ctaUrl: 'https://wa.me/5591989379978?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20o%20Fil%C3%A9%20de%20Filhote.',
+        pieces: [
+          { src: 'Fotos/delivery/Arroz.png', alt: 'Arroz soltinho', x: '18%', y: '32%', w: '122px', r: 6 },
+          { src: 'Fotos/delivery/Vinagrete.png', alt: 'Vinagrete fresco', x: '82%', y: '34%', w: '118px', r: -12 },
+          { src: 'Fotos/delivery/Farofa.png', alt: 'Farofa especial', x: '78%', y: '68%', w: '108px', r: 10, mobHide: true },
+          { src: 'Fotos/delivery/Baião.png', alt: 'Baião de dois', x: '7%', y: '72%', w: '160px', r: 8, blur: true, mobHide: true },
+          { src: 'Fotos/delivery/Arroz.png', alt: 'Arroz', x: '93%', y: '18%', w: '140px', r: -8, blur: true, mobHide: true }
+        ]
+      },
+      {
+        tab: 'Executivo',
+        word: 'EXECUTIVO',
+        title: 'Prato Executivo + Açaí',
+        badge: '🍽️ Segunda a Sexta • Açaí Grátis',
+        price: 'Individual Completo',
+        desc: 'Peixe frito na hora, arroz soltinho, feijão, farofa e um açaí batido na hora de cortesia.',
+        img: 'Fotos/Executivo.jpg',
+        imgAlt: 'Prato Executivo completo com Açaí grátis',
+        imgPos: 'center 68%',
+        portrait: true,
+        bg: '#D98A36',
+        bgDeep: '#8E4B14',
+        ctaLabel: 'Ver Executivos',
+        ctaUrl: 'https://wa.me/5591989379978?text=Ol%C3%A1!%20Gostaria%20de%20ver%20as%20op%C3%A7%C3%B5es%20de%20Pratos%20Executivos.',
+        pieces: [
+          { src: 'Fotos/delivery/Feijão.png', alt: 'Feijão caseiro', x: '19%', y: '35%', w: '118px', r: -10 },
+          { src: 'Fotos/delivery/Farofa.png', alt: 'Farofa crocante', x: '81%', y: '33%', w: '122px', r: 10 },
+          { src: 'Fotos/delivery/Vinagrete.png', alt: 'Vinagrete', x: '22%', y: '68%', w: '100px', r: 12, mobHide: true },
+          { src: 'Fotos/delivery/Feijão.png', alt: 'Feijão', x: '91%', y: '70%', w: '155px', r: -10, blur: true, mobHide: true },
+          { src: 'Fotos/delivery/Farofa.png', alt: 'Farofa', x: '6%', y: '22%', w: '140px', r: 8, blur: true, mobHide: true }
+        ]
+      },
+      {
+        tab: 'Açaí',
+        word: 'AÇAÍ',
+        title: 'Jarra de Açaí Raiz',
+        badge: '🍇 Bebida & Tradição Paraense',
+        price: 'Jarra • Puro • Batido na Hora',
+        desc: 'Açaí grosso e puro do Pará servido na jarra com farinha d’água e tapioca — perfeito com seu peixe.',
+        img: 'Fotos/jarra_acai_raiz.jpg',
+        imgAlt: 'Jarra de açaí raiz paraense com cuia, farinha d’água e farinha de tapioca',
+        imgPos: 'center center',
+        portrait: true,
+        bg: '#743C8A',
+        bgDeep: '#3E1A52',
+        ctaLabel: 'Pedir Açaí',
+        ctaUrl: 'https://wa.me/5591989379978?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20Jarra%20de%20A%C3%A7a%C3%AD%20Raiz.',
+        pieces: [
+          { src: 'Fotos/delivery/Farofa.png', alt: 'Farofa paraense', x: '19%', y: '33%', w: '116px', r: -12 },
+          { src: 'Fotos/delivery/Baião.png', alt: 'Baião de dois', x: '81%', y: '36%', w: '116px', r: 10 },
+          { src: 'Fotos/tambaqui.jpg', alt: 'Tambaqui na brasa', x: '78%', y: '68%', w: '104px', r: -8, mobHide: true },
+          { src: 'Fotos/delivery/Farofa.png', alt: 'Farofa', x: '7%', y: '74%', w: '160px', r: 14, blur: true, mobHide: true },
+          { src: 'Fotos/delivery/Baião.png', alt: 'Baião', x: '92%', y: '20%', w: '140px', r: -8, blur: true, mobHide: true }
+        ]
+      },
+      {
+        tab: 'Bebidas',
+        word: 'AMSTEL',
+        title: 'Amstel 600ml Trincando',
+        badge: '🍺 Bebida Destaque • Puro Malte',
+        price: 'Gelada • 600ml',
+        desc: 'Cerveja puro malte trincando no gelo para harmonizar com petiscos, dourada e tambaqui na brasa.',
+        img: 'Fotos/Amstel.png',
+        imgAlt: 'Cerveja Amstel Lager 600ml trincando de gelada',
+        imgPos: 'center center',
+        portrait: false,
+        bg: '#B8363B',
+        bgDeep: '#6E181E',
+        ctaLabel: 'Reservar Mesa',
+        ctaUrl: 'https://wa.me/5591989379978?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20na%20Peixaria%20Mancha.',
+        pieces: [
+          { src: 'Fotos/Executivo02.jpg', alt: 'Petisco crocante', x: '17%', y: '36%', w: '124px', r: -10 },
+          { src: 'Fotos/delivery/Vinagrete.png', alt: 'Vinagrete', x: '82%', y: '32%', w: '112px', r: 12 },
+          { src: 'Fotos/delivery/Farofa.png', alt: 'Farofa crocante', x: '22%', y: '68%', w: '104px', r: 8, mobHide: true },
+          { src: 'Fotos/Executivo02.jpg', alt: 'Porção', x: '90%', y: '68%', w: '155px', r: -10, blur: true, mobHide: true },
+          { src: 'Fotos/tambaqui.jpg', alt: 'Tambaqui', x: '6%', y: '24%', w: '140px', r: 10, blur: true, mobHide: true }
+        ]
+      }
+    ];
+
+    const slideEls = SLIDES.map((d, idx) => {
+      const el = document.createElement('article');
+      el.className = 'mancha-slide';
+      el.style.setProperty('--bg', d.bg);
+      el.style.setProperty('--bg-deep', d.bgDeep);
+      el.setAttribute('aria-label', d.title);
+
+      const frame = document.createElement('div');
+      frame.className = 'mancha-frame';
+
+      const makeLayer = () => {
+        const l = document.createElement('div');
+        l.className = 'mancha-layer';
+        frame.appendChild(l);
+        return l;
+      };
+
+      const lw = makeLayer();
+      const ls = makeLayer();
+      const lm = makeLayer();
+      const lp = makeLayer();
+      const lc = makeLayer();
+      const lt = makeLayer();
+
+      const word = document.createElement('div');
+      word.className = 'mancha-word';
+      word.textContent = d.word;
+      lw.appendChild(word);
+
+      const shadow = document.createElement('div');
+      shadow.className = 'mancha-shadow';
+      ls.appendChild(shadow);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'mancha-media-wrap' + (d.portrait ? ' is-portrait' : '');
+      wrap.innerHTML =
+        `<span class="mancha-media-badge">${d.badge}</span>` +
+        `<img src="${d.img}" alt="${d.imgAlt}" style="object-position:${d.imgPos}">` +
+        `<span class="mancha-price-pill">${d.price}</span>`;
+      lm.appendChild(wrap);
+
+      d.pieces.forEach((p) => {
+        const node = document.createElement('div');
+        node.className = 'mancha-piece' + (p.blur ? ' is-blur' : '') + (p.mobHide ? ' hide-mobile' : '');
+        node.style.setProperty('--px', p.x);
+        node.style.setProperty('--py', p.y);
+        node.style.setProperty('--pw', p.w);
+        const inner = document.createElement('div');
+        inner.className = 'mancha-piece-inner';
+        inner.style.setProperty('--r0', `${p.r || 0}deg`);
+        inner.style.setProperty('--d', `${(3.4 + Math.random() * 1.8).toFixed(2)}s`);
+        inner.style.setProperty('--dl', `${(-Math.random() * 3.5).toFixed(2)}s`);
+        const img = document.createElement('img');
+        img.src = p.src;
+        img.alt = p.alt;
+        inner.appendChild(img);
+        node.appendChild(inner);
+        (p.blur ? lc : lp).appendChild(node);
+      });
+
+      const copy = document.createElement('div');
+      copy.className = 'mancha-copy';
+      const headingTag = idx === 0 ? 'h1' : 'h2';
+      copy.innerHTML = `<${headingTag}>${d.title}</${headingTag}><p>${d.desc}</p>`;
+      lt.appendChild(copy);
+
+      el.appendChild(frame);
+      manchaStage.appendChild(el);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = d.tab;
+      btn.addEventListener('click', () => {
+        userHold();
+        goSlide(idx);
+      });
+      manchaTabs.appendChild(btn);
+
+      return { el, layers: { word: lw, shadow: ls, media: lm, piece: lp, corner: lc, copy: lt } };
+    });
+
+    /* Curva de cobertura e parallax inspirada no smoothie-slider.html */
+    const IN = { word: 0.40, shadow: 0.30, media: 0.16, piece: 0.55, corner: 0.75, copy: 0.26 };
+    const T = [
+      [0, 0], [0.031, 0.006], [0.134, 0.012], [0.206, 0.023], [0.278, 0.047],
+      [0.34, 0.07], [0.412, 0.105], [0.485, 0.158], [0.546, 0.246], [0.583, 0.55],
+      [0.62, 0.825], [0.69, 0.9], [0.79, 0.94], [0.85, 0.956], [0.93, 0.975], [1, 1]
+    ];
+    const cover = (t) => {
+      for (let i = 1; i < T.length; i++) {
+        if (t <= T[i][0]) {
+          const [a, pa] = T[i - 1], [b, pb] = T[i];
+          const k = (t - a) / (b - a);
+          const s = k * k * (3 - 2 * k);
+          return pa + (pb - pa) * s;
+        }
+      }
+      return 1;
+    };
+    const eo = (k) => 1 - (1 - k) * (1 - k);
+    const DUR = 970, IN_DELAY = 0.5, IN_DUR = 0.42;
+
+    let cur = 0, busy = false, autoTimer = null, holdUntil = 0, inView = true;
+
+    function placeLine(i, anim = true) {
+      const btns = manchaTabs.querySelectorAll('button');
+      const b = btns[i];
+      if (!b) return;
+      manchaUline.style.transition = anim && !RM
+        ? 'transform .6s cubic-bezier(.65,0,.35,1), width .6s cubic-bezier(.65,0,.35,1)'
+        : 'none';
+      manchaUline.style.width = `${b.offsetWidth}px`;
+      manchaUline.style.transform = `translateX(${b.offsetLeft}px)`;
+      btns.forEach((x, k) => x.setAttribute('aria-current', k === i ? 'true' : 'false'));
+      if (manchaCta && manchaCtaLb) {
+        manchaCta.href = SLIDES[i].ctaUrl;
+        manchaCtaLb.textContent = SLIDES[i].ctaLabel;
+      }
+    }
+
+    function setZ() {
+      slideEls.forEach((s, i) => {
+        s.el.style.zIndex = i === cur ? 2 : 0;
+        s.el.style.visibility = i === cur ? 'visible' : 'hidden';
+        s.el.style.clipPath = 'none';
+        Object.values(s.layers).forEach((l) => { l.style.transform = ''; });
+      });
+      manchaHero.style.background = SLIDES[cur].bg;
+    }
+
+    function goSlide(n, dir) {
+      const target = (n + slideEls.length) % slideEls.length;
+      if (busy || target === cur) return;
+      if (dir == null) dir = target > cur ? 1 : -1;
+      const A = slideEls[cur];
+      const B = slideEls[target];
+      placeLine(target, true);
+
+      if (RM) {
+        cur = target;
+        setZ();
+        return;
+      }
+
+      busy = true;
+      B.el.style.visibility = 'visible';
+      B.el.style.zIndex = 1;
+      A.el.style.zIndex = 2;
+
+      const W = manchaHero.getBoundingClientRect().width || window.innerWidth;
+      const t0 = performance.now();
+
+      (function step(now) {
+        const t = Math.min(1, (now - t0) / DUR);
+        const c = cover(t);
+        A.el.style.clipPath = dir > 0 ? `inset(0 ${c * 100}% 0 0)` : `inset(0 0 0 ${c * 100}%)`;
+        const drift = -dir * c * 0.14 * W;
+        Object.values(A.layers).forEach((l) => {
+          l.style.transform = `translate3d(${drift}px,0,0)`;
+        });
+        const k = eo(Math.max(0, Math.min(1, (t - IN_DELAY) / IN_DUR)));
+        for (const key in IN) {
+          B.layers[key].style.transform = `translate3d(${dir * (1 - k) * IN[key] * W}px,0,0)`;
+        }
+        if (t < 1 || k < 1) {
+          requestAnimationFrame(step);
+        } else {
+          cur = target;
+          setZ();
+          busy = false;
+        }
+      })(t0);
+    }
+
+    function userHold() {
+      holdUntil = performance.now() + 8000;
+    }
+
+    function startAuto() {
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(() => {
+        if (!document.hidden && inView && performance.now() > holdUntil) {
+          goSlide(cur + 1, 1);
+        }
+        startAuto();
+      }, 4500);
+    }
+
+    if (manchaNext) manchaNext.addEventListener('click', () => { userHold(); goSlide(cur + 1, 1); });
+    if (manchaPrev) manchaPrev.addEventListener('click', () => { userHold(); goSlide(cur - 1, -1); });
+
+    document.addEventListener('keydown', (e) => {
+      if (!inView) return;
+      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') { userHold(); goSlide(cur + 1, 1); }
+      if (e.key === 'ArrowLeft')  { userHold(); goSlide(cur - 1, -1); }
+    });
+
+    let sx = null, sy = 0;
+    manchaStage.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+    window.addEventListener('pointerup', (e) => {
+      if (sx == null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        userHold();
+        goSlide(dx < 0 ? cur + 1 : cur - 1, dx < 0 ? 1 : -1);
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const heroObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { inView = entry.isIntersecting; });
+      }, { threshold: 0.2 });
+      heroObs.observe(manchaHero);
+    }
+
+    window.addEventListener('resize', () => placeLine(cur, false));
+
+    setZ();
+    placeLine(cur, false);
+    if (!RM) startAuto();
+  }
+
 });

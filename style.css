@@ -916,3 +916,435 @@ textarea:focus-visible {
     transform: none !important;
   }
 }
+
+/* =============================================
+   HERO SHOWCASE - TRANSIÇÃO PARALLAX (ESTILO SMOOTHIE SLIDER)
+   ============================================= */
+.mancha-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(640px, calc(100vh - 80px), 860px);
+  overflow: hidden;
+  background: #E87A3E;
+  color: #fff;
+  font-family: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.mancha-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.mancha-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(160deg, var(--bg) 0%, var(--bg-deep) 100%);
+}
+
+.mancha-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mancha-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Palavra gigante de fundo */
+.mancha-word {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: clamp(4.2rem, 17vw, 17rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.90);
+  text-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+}
+
+/* Sombra de contato sob o prato/bebida */
+.mancha-shadow {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  width: clamp(220px, 34vw, 440px);
+  height: 36px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20, 12, 8, 0.42), rgba(20, 12, 8, 0));
+  filter: blur(8px);
+}
+
+/* Card central do prato ou bebida */
+.mancha-media-wrap {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  width: clamp(260px, 34vw, 450px);
+  aspect-ratio: 4 / 3;
+  border-radius: 2rem;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 34px 70px rgba(0, 0, 0, 0.34),
+    0 8px 20px rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+}
+
+.mancha-media-wrap.is-portrait {
+  aspect-ratio: 4 / 4.2;
+  width: clamp(240px, 28vw, 370px);
+}
+
+.mancha-media-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  display: block;
+}
+
+.mancha-media-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(7, 19, 34, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.mancha-price-pill {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: #fff;
+  color: #07172C;
+  font-size: 0.76rem;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Medalhões flutuantes de acompanhamentos e ingredientes */
+.mancha-piece {
+  position: absolute;
+  width: var(--pw, 120px);
+  height: var(--pw, 120px);
+  left: var(--px, 20%);
+  top: var(--py, 30%);
+  transform: translate(-50%, -50%);
+}
+
+.mancha-piece-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  background: #fff;
+  animation: mancha-bob var(--d, 4s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+
+.mancha-piece-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mancha-piece.is-blur .mancha-piece-inner {
+  filter: blur(5px);
+  opacity: 0.78;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+@keyframes mancha-bob {
+  from {
+    transform: translate3d(0, -8px, 0) rotate(calc(var(--r0, 0deg) - 4deg));
+  }
+  to {
+    transform: translate3d(0, 8px, 0) rotate(calc(var(--r0, 0deg) + 4deg));
+  }
+}
+
+/* Descrição curta abaixo do prato */
+.mancha-copy {
+  position: absolute;
+  left: 50%;
+  top: calc(74% + 6px);
+  transform: translateX(-50%);
+  width: min(90vw, 560px);
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.mancha-copy h1,
+.mancha-copy h2 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.mancha-copy p {
+  font-size: clamp(0.84rem, 1.05vw, 0.98rem);
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* Camada de UI fixa sobre o stage */
+.mancha-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px clamp(16px, 4vw, 48px) 22px;
+}
+
+.mancha-tabs-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.mancha-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 42px);
+  padding: 8px 18px;
+  border-radius: 9999px;
+  background: rgba(7, 19, 34, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  pointer-events: auto;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+.mancha-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.mancha-tabs button {
+  position: relative;
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.78rem, 1.05vw, 0.95rem);
+  padding: 6px 2px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.mancha-tabs button[aria-current="true"],
+.mancha-tabs button:hover {
+  color: #fff;
+}
+
+.mancha-uline {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: #fff;
+  width: 0;
+  transform: translateX(0);
+  pointer-events: none;
+}
+
+.mancha-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.mancha-arr {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(7, 19, 34, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.25s ease, background 0.25s ease;
+  flex-shrink: 0;
+  z-index: 25;
+}
+
+.mancha-arr.prev {
+  left: clamp(12px, 2.5vw, 32px);
+}
+
+.mancha-arr.next {
+  right: clamp(12px, 2.5vw, 32px);
+}
+
+.mancha-arr:hover {
+  background: rgba(7, 19, 34, 0.52);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.mancha-arr svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mancha-cta-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.mancha-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: #fff;
+  color: #07172C;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mancha-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+}
+
+.mancha-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 20px;
+  border-radius: 9999px;
+  background: rgba(7, 19, 34, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: background 0.2s ease;
+}
+
+.mancha-cta-secondary:hover {
+  background: rgba(7, 19, 34, 0.56);
+}
+
+@media (max-width: 768px) {
+  .mancha-hero {
+    height: clamp(600px, calc(100svh - 72px), 760px);
+  }
+  .mancha-word {
+    top: 22%;
+    font-size: clamp(3rem, 16.5vw, 5.4rem);
+  }
+  .mancha-media-wrap {
+    top: 43%;
+    width: min(80vw, 320px);
+  }
+  .mancha-media-wrap.is-portrait {
+    width: min(66vw, 260px);
+  }
+  .mancha-shadow {
+    top: 60%;
+    width: 68vw;
+  }
+  .mancha-piece {
+    display: none;
+  }
+  .mancha-copy {
+    top: 66%;
+    width: 88vw;
+  }
+  .mancha-arr {
+    width: 38px;
+    height: 38px;
+    top: 43%;
+  }
+  .mancha-arr.prev {
+    left: 8px;
+  }
+  .mancha-arr.next {
+    right: 8px;
+  }
+  .mancha-cta-btn {
+    padding: 10px 18px;
+    font-size: 0.78rem;
+  }
+  .mancha-cta-secondary {
+    padding: 9px 14px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mancha-piece-inner {
+    animation: none;
+    transform: rotate(var(--r0, 0deg));
+  }
+}

@@ -242,7 +242,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261126_3d" />
+  <link rel="stylesheet" href="style.css?v=20261222_slider" />
 
   <!-- Meta Pixel Code -->
   <script>
@@ -403,176 +403,49 @@
     <!-- ═════════════════════════════════════════════════════════════════════
          4.2. HERO SECTION (AMAZÔNICO CONTEMPORÂNEO — DUAS COLUNAS / MOBILE 1-6)
          ═════════════════════════════════════════════════════════════════════ -->
-    <section id="hero" class="aurora-bg relative bg-forest-dark text-natural overflow-hidden py-10 sm:py-16 lg:py-20 border-b border-tucuma/25">
-      <!-- Atmosfera 3D com gradientes visíveis (Preto Carvão + Laranja Mancha) -->
-      <div class="absolute inset-0 bg-gradient-to-br from-[#0A0A0D] via-[#141419] to-[#1A120E] opacity-95 pointer-events-none"></div>
-      <div class="absolute inset-0 hero-grid-pattern pointer-events-none"></div>
-      <div class="aurora-orb aurora-orb-orange -top-32 -right-24 w-[28rem] h-[28rem]"></div>
-      <div class="aurora-orb aurora-orb-amber -bottom-36 -left-24 w-[24rem] h-[24rem]"></div>
+    <section id="hero" class="mancha-hero" aria-label="Destaques da Peixaria Mancha">
+      <div class="mancha-stage" id="mancha-stage" aria-live="polite">
+        <!-- Slides gerados dinamicamente via script.js -->
+      </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <!-- Grid responsivo:
-             Mobile: 1. Identificação regional -> 2. Headline -> 3. Descrição -> 4. Botões -> 5. Fotografia -> 6. Diferenciais
-             Desktop: Coluna esquerda (1-4 + 6) | Coluna direita (5. Vitrine 3D do prato) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Camada de navegação e controles sobre o showcase -->
+      <div class="mancha-ui">
+        <div class="mancha-tabs-wrap">
+          <nav class="mancha-tabs" id="mancha-tabs" aria-label="Pratos principais e bebidas em destaque">
+            <span class="mancha-uline" id="mancha-uline"></span>
+          </nav>
+        </div>
 
-          <!-- BLOCO ESQUERDO SUPERIOR (1. Badge, 2. Headline, 3. Descrição, 4. Botões) -->
-          <div class="order-1 lg:col-span-7 flex flex-col items-start text-left space-y-5">
-            
-            <!-- 1. Badge de identificação regional -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-tucuma/40 text-sand text-xs sm:text-sm font-semibold shadow-sm">
-              <svg class="w-4 h-4 text-tucuma shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+        <button class="mancha-arr prev" id="mancha-prev" type="button" aria-label="Destaque anterior">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 14H4M12 6l-8 8 8 8" />
+          </svg>
+        </button>
+
+        <button class="mancha-arr next" id="mancha-next" type="button" aria-label="Próximo destaque">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14h20M16 6l8 8-8 8" />
+          </svg>
+        </button>
+
+        <div class="mancha-bottom-bar">
+          <div class="mancha-cta-group">
+            <a id="mancha-cta-primary"
+              href="https://wa.me/5591989379978?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20o%20Tambaqui%20na%20Brasa."
+              target="_blank" rel="noopener noreferrer"
+              class="mancha-cta-btn">
+              <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
-              <span>Marambaia • Belém do Pará • Tradição desde 2008</span>
-            </div>
-
-            <!-- 2. Headline Principal -->
-            <h1 class="font-headline font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-white leading-[1.1] tracking-tight">
-              O verdadeiro sabor da Amazônia, <span class="gradient-text-orange">preparado na hora.</span>
-            </h1>
-
-            <!-- 3. Descrição comercial -->
-            <p class="text-base sm:text-lg lg:text-xl text-sand/95 font-normal max-w-2xl leading-relaxed">
-              Escolha seu peixe fresco, aproveite nossa gastronomia regional e viva uma experiência especial com toda a família.
-            </p>
-
-            <!-- 4. Botões (CTA principal + CTA secundário) -->
-            <div class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-              <a href="#cardapio"
-                data-track="view_menu" data-track-context="hero_cta_primary"
-                class="btn-primary-tucuma px-7 py-4 text-base font-bold">
-                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
-                </svg>
-                <span>Conhecer cardápio</span>
-              </a>
-
-              <a href="https://wa.me/5591989379978?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido."
-                target="_blank" rel="noopener noreferrer"
-                data-track="click_whatsapp" data-track-context="hero_cta_secondary"
-                class="btn-outline-light px-7 py-4 text-base font-semibold">
-                <svg class="w-5 h-5 text-acai-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
-                </svg>
-                <span>Pedir pelo WhatsApp</span>
-              </a>
-            </div>
+              <span id="mancha-cta-label">Pedir Tambaqui</span>
+            </a>
+            <a href="#cardapio" class="mancha-cta-secondary">
+              <span>Ver Cardápio Completo</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </a>
           </div>
-
-          <!-- BLOCO DIREITO (5. Vitrine 3D Interativa + Card flutuante do prato) -->
-          <div class="order-2 lg:col-span-5 lg:row-span-2 hero-3d-stage">
-            <div class="relative mx-auto max-w-md lg:max-w-none">
-              <div id="hero-3d-card" class="hero-3d-card relative rounded-3xl overflow-hidden border border-white/15 bg-river aspect-[4/4.2] sm:aspect-[4/4.4]">
-                <img src="Fotos/tambaqui.jpg"
-                  alt="Tambaqui na Brasa preparado na hora na Peixaria Mancha"
-                  fetchpriority="high"
-                  decoding="async"
-                  width="600"
-                  height="660"
-                  class="w-full h-full object-cover object-[30%_center]" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0D] via-[#0A0A0D]/25 to-transparent"></div>
-                <div class="hero-3d-glare"></div>
-
-                <!-- Selo Superior em camada Z intermediária -->
-                <div class="hero-3d-layer-mid absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                  <span class="px-3.5 py-1.5 rounded-full bg-tucuma text-white border border-white/25 text-xs font-bold tracking-wide shadow-lg">
-                    Especialidade da Casa
-                  </span>
-                  <span class="px-3 py-1.5 rounded-full bg-[#0A0A0D]/80 backdrop-blur-md text-white border border-white/15 text-xs font-semibold">
-                    Assado na Brasa
-                  </span>
-                </div>
-
-                <!-- Card Visual do Prato em camada Z superior -->
-                <div class="hero-3d-layer-top absolute inset-x-3.5 bottom-3.5 p-4 sm:p-5 rounded-2xl glass-panel-dark text-white">
-                  <div class="flex items-start justify-between gap-3">
-                    <div>
-                      <span class="text-[11px] uppercase tracking-wider font-bold text-tucuma block">
-                        Escolhido na bancada e feito na hora
-                      </span>
-                      <h2 class="font-headline font-bold text-lg sm:text-xl text-white mt-0.5">
-                        Tambaqui na Brasa
-                      </h2>
-                      <p class="text-xs sm:text-sm text-sand/85 mt-1 leading-snug">
-                        Acompanha baião de dois, farofa crocante e vinagrete fresco.
-                      </p>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-tucuma/20 text-acai-gold text-xs font-bold shrink-0 border border-tucuma/40">
-                      2p / 4p
-                    </span>
-                  </div>
-                  <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span class="text-sand/80 font-medium">Segunda a Domingo • 11h às 16h</span>
-                    <a href="#cardapio" class="text-tucuma hover:text-acai-gold hover:underline font-bold inline-flex items-center gap-1 transition-colors">
-                      <span>Ver preços</span>
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- BLOCO ESQUERDO INFERIOR (6. Diferenciais resumidos + Prova Social) -->
-          <div class="order-3 lg:col-span-7 space-y-5 pt-2 border-t border-sand/15">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="p-3.5 rounded-2xl bg-natural/5 border border-sand/15">
-                <div class="flex items-center gap-2 text-acai-gold font-bold text-xs sm:text-sm">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/>
-                  </svg>
-                  <span>Peixe Fresco</span>
-                </div>
-                <p class="text-xs text-sand/80 mt-1">Preparado na hora</p>
-              </div>
-
-              <div class="p-3.5 rounded-2xl bg-natural/5 border border-sand/15">
-                <div class="flex items-center gap-2 text-acai-gold font-bold text-xs sm:text-sm">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                  </svg>
-                  <span>Açaí Tradicional</span>
-                </div>
-                <p class="text-xs text-sand/80 mt-1">Puro e batido no dia</p>
-              </div>
-
-              <div class="p-3.5 rounded-2xl bg-natural/5 border border-sand/15">
-                <div class="flex items-center gap-2 text-acai-gold font-bold text-xs sm:text-sm">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>
-                  </svg>
-                  <span>Espaço Kids</span>
-                </div>
-                <p class="text-xs text-sand/80 mt-1">Conforto para famílias</p>
-              </div>
-
-              <div class="p-3.5 rounded-2xl bg-natural/5 border border-sand/15">
-                <div class="flex items-center gap-2 text-acai-gold font-bold text-xs sm:text-sm">
-                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>
-                  </svg>
-                  <span>Estacionamento</span>
-                </div>
-                <p class="text-xs text-sand/80 mt-1">Estacionamento próprio</p>
-              </div>
-            </div>
-
-            <!-- Prova Social Real -->
-            <div class="flex flex-wrap items-center gap-4 pt-1">
-              <div class="flex items-center gap-3">
-                <div class="flex -space-x-2.5">
-                  <img class="w-9 h-9 rounded-full border-2 border-forest object-cover" src="Fotos/clientes/Erika.jpg" alt="Cliente Erika" width="36" height="36" />
-                  <img class="w-9 h-9 rounded-full border-2 border-forest object-cover" src="Fotos/clientes/Bremer.jpg" alt="Cliente Bremer" width="36" height="36" />
-                  <img class="w-9 h-9 rounded-full border-2 border-forest object-cover" src="Fotos/clientes/Harrisson.jpg" alt="Cliente Harrisson" width="36" height="36" />
-                </div>
-                <span class="text-xs sm:text-sm text-sand/90 font-medium">
-                  Avaliação <strong class="text-acai-gold font-bold">4.9 estrelas</strong> com mais de 500 clientes no Google
-                </span>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -2239,7 +2112,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261126_3d"></script>
+  <script src="script.js?v=20261222_slider"></script>
 </body>
 
 </html>
